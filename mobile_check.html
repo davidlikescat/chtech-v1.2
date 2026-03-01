@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CH TECH v1.2 Mobile Check</title>
+    <link rel="stylesheet" as="style" crossOrigin="anonymous"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+        /* v1.2 Single File Mobile Version */
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;600;700;900&display=swap');
+
+        :root {
+            --bg-black: #000000;
+            --text-white: #ffffff;
+            --text-muted: #666666;
+            --accent: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', 'Pretendard Variable', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .max-w-7xl {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .gap-3 {
+            gap: 0.75rem;
+        }
+
+        .gap-4 {
+            gap: 1rem;
+        }
+
+        .gap-8 {
+            gap: 2rem;
+        }
+
+        .px-6 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .py-10 {
+            padding-top: 2.5rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .py-12 {
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .py-20 {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        .py-32 {
+            padding-top: 8rem;
+            padding-bottom: 8rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-16 {
+            margin-bottom: 4rem;
+        }
+
+        .italic {
+            font-style: italic;
+        }
+
+        .uppercase {
+            text-transform: uppercase;
+        }
+
+        .font-black {
+            font-weight: 900;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .tracking-tighter {
+            letter-spacing: -0.05em;
+        }
+
+        .text-xs {
+            font-size: 0.75rem;
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+        }
+
+        .text-5xl {
+            font-size: 3rem;
+        }
+
+        .text-gray-400 {
+            color: #9ca3af;
+        }
+
+        .text-gray-500 {
+            color: #6b7280;
+        }
+
+        .text-gray-600 {
+            color: #4b5563;
+        }
+
+        @media (min-width: 768px) {
+            .md\:flex {
+                display: flex;
+            }
+
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .md\:grid-cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .md\:grid-cols-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .btn-primary {
+            background-color: var(--text-white);
+            color: var(--bg-black);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 900;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .banner-card {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .banner-img {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.9));
+        }
+
+        .banner-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 2rem;
+        }
+
+        .product-card {
+            background: #080808;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.8;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 900;
+            italic: true;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .tab-btn.active {
+            color: white;
+            border-bottom: 2px solid white;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="px-6 py-10">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center font-black text-black">C
+                </div>
+                <span class="text-2xl font-black uppercase italic">CH <span class="text-gray-500">TECH</span></span>
+            </div>
+            <a href="#" class="btn-primary text-xs">SHOP</a>
+        </div>
+    </header>
+
+    <section class="px-6 py-12">
+        <div class="text-center mb-16">
+            <h2 class="text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Precision & Performance</h2>
+            <h3 class="text-5xl font-black tracking-tighter uppercase italic">CH SOLUTIONS</h3>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+            <div class="banner-card">
+                <div class="banner-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1530124560677-bdaea92c90e1?auto=format&fit=crop&q=80&w=800');">
+                </div>
+                <div class="banner-overlay"></div>
+                <div class="banner-content">
+                    <h4 class="text-xl font-black uppercase italic">FACTORY DIRECT</h4>
+                    <p class="text-gray-400 text-xs mt-1">제조사 직거래 시스템</p>
+                </div>
+            </div>
+            <div class="banner-card">
+                <div class="banner-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800');">
+                </div>
+                <div class="banner-overlay"></div>
+                <div class="banner-content">
+                    <h4 class="text-xl font-black uppercase italic">PRECISION SPECS</h4>
+                    <p class="text-gray-400 text-xs mt-1">정밀 규격 상시 대응</p>
+                </div>
+            </div>
+            <div class="banner-card">
+                <div class="banner-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800');">
+                </div>
+                <div class="banner-overlay"></div>
+                <div class="banner-content">
+                    <h4 class="text-xl font-black uppercase italic">PERFECT DELIVERY</h4>
+                    <p class="text-gray-400 text-xs mt-1">전국 현장 당일 출고</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="mb-12">
+            <h2 class="text-4xl font-black uppercase italic">BEST SELLER</h2>
+            <div class="flex gap-4 mt-6 overflow-x-auto no-scrollbar">
+                <button class="tab-btn active">볼트</button>
+                <button class="tab-btn">너트</button>
+                <button class="tab-btn">와셔</button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-6">
+            <div class="product-card">
+                <div class="product-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1530124560677-bdaea92c90e1?auto=format&fit=crop&q=80&w=400');">
+                </div>
+                <div class="product-info">
+                    <h5 class="font-bold">고강도 육각 볼트</h5>
+                    <p class="text-xs text-gray-500 mt-2">M10 - M56 | Steel/SUS</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"
+                    style="background-image: url('https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&q=80&w=400');">
+                </div>
+                <div class="product-info">
+                    <h5 class="font-bold">풀림방지 너트</h5>
+                    <p class="text-xs text-gray-500 mt-2">M8 - M42 | Alloy Steel</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 px-6 border-t border-white/10 text-center">
+        <p class="text-gray-600 text-xs">© 2024 CH TECH. 모든 권리 보유.</p>
+    </footer>
+</body>
+
+</html>
